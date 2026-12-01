@@ -1,0 +1,61 @@
+{
+    "name": "LSM-Tree Key-Value Storage Engine",
+    "build": {
+        "dockerfile": "../../Dockerfile",
+        "context": "../..",
+        "target": "dev"
+    },
+    "runArgs": [
+        "--name", "lsm-tree-key-value-storage-engine",
+        "--cap-add=SYS_PTRACE",
+        "--cap-add=PERFMON",
+        "--security-opt", "seccomp=unconfined"
+
+    ],
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/lsm-tree-key-value-storage-engine,type=bind,consistency=cached",
+    "workspaceFolder": "/workspace/lsm-tree-key-value-storage-engine",
+    "containerUser": "vscode",
+    "remoteUser": "vscode",
+    "shutdownAction": "stopContainer",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "llvm-vs-code-extensions.vscode-clangd",
+                "llvm-vs-code-extensions.lldb-dap",
+                "ms-vscode.cmake-tools",
+                "ms-vscode.makefile-tools"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "clangd.path": "/usr/bin/clangd",
+                "clangd.arguments": [
+                    "--background-index",
+                    "--clang-tidy",
+                    "--completion-style=detailed",
+                    "--header-insertion=iwyu"
+                ],
+                "cmake.generator": "Ninja",
+                "cmake.preferredGenerators": [
+                    "Ninja"
+                ],
+                "cmake.configureSettings": {
+                    "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                    "CMAKE_C_COMPILER": "/usr/bin/clang",
+                    "CMAKE_CXX_COMPILER": "/usr/bin/clang++"
+                },
+                "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+                "cmake.debugConfig": {
+                    "type": "lldb-dap",
+                    "request": "launch",
+                    "cwd": "${workspaceFolder}"
+                },
+                "[cpp]": {
+                    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+                },
+                "[c]": {
+                    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+                }
+            }
+        }
+    }
+}
